@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AR Viewer - Logisfera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="index.html">
+          <span class="brand-badge"></span>
+          <span>Logisfera</span>
+        </a>
+        <nav class="nav-links" data-nav>
+          <a href="index.html">Beranda</a>
+          <a href="learning-path.html">Learning Path</a>
+          <a href="ar-viewer.html">AR Viewer</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="calculator.html">Calculator</a>
+          <a href="login.html">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container section">
+      <div class="section-title">
+        <h2>AR Viewer Bangun Ruang</h2>
+        <div class="button-row">
+          <a class="btn btn-secondary" href="learning-path.html">Back to Path</a>
+          <a class="btn btn-outline" href="quiz.html">Latihan Quiz</a>
+        </div>
+      </div>
+
+      <div class="viewer-layout">
+        <div class="viewer-panel">
+          <h3>AR Camera</h3>
+          <p>Arahkan kamera ke marker Hiro untuk menampilkan bangun ruang.</p>
+          <label for="ar-shape-select">Pilih Bangun Ruang</label>
+          <select id="ar-shape-select" style="margin-top: 8px; width: 100%; padding: 10px; border-radius: 12px; border: 1px solid #c6d7ee;">
+            <option value="kubus">Kubus</option>
+            <option value="balok">Balok</option>
+            <option value="limas">Limas</option>
+            <option value="tabung">Tabung</option>
+            <option value="prisma">Prisma Segitiga</option>
+          </select>
+          <div class="ar-stage" style="margin-top: 16px;">
+            <div class="ar-fallback" id="ar-fallback" aria-live="polite" role="status">
+              Izin kamera belum diberikan. Aktifkan akses kamera untuk melihat AR.
+            </div>
+            <div class="ar-controls">
+              <button data-rotate="x-">Rotasi X -</button>
+              <button data-rotate="x+">Rotasi X +</button>
+              <button data-rotate="y-">Rotasi Y -</button>
+              <button data-rotate="y+">Rotasi Y +</button>
+              <button data-rotate="reset">Reset</button>
+            </div>
+            <a-scene
+              embedded
+              arjs="sourceType: webcam; trackingMethod: best; debugUIEnabled: false;"
+            >
+              <a-marker preset="hiro">
+                <a-entity id="ar-shape" position="0 0.5 0" material="color: #ff8a3d"></a-entity>
+              </a-marker>
+              <a-entity camera></a-entity>
+            </a-scene>
+          </div>
+          <p style="margin-top: 12px; font-size: 0.9rem; color: var(--muted);">
+            Gunakan tombol rotasi untuk memutar 360° pada sumbu X dan Y.
+          </p>
+        </div>
+
+        <div class="viewer-panel">
+          <h3>3D Viewer + Unfold</h3>
+          <div class="canvas-wrap" id="viewer-canvas"></div>
+          <div class="net-view" id="net-view">
+            <svg width="260" height="220" viewBox="0 0 260 220" data-net="kubus">
+              <rect x="90" y="60" width="50" height="50" fill="#cfe9ff" stroke="#0b2b4b" stroke-width="2" />
+              <rect x="140" y="60" width="50" height="50" fill="#e8f4ff" stroke="#0b2b4b" stroke-width="2" />
+              <rect x="40" y="60" width="50" height="50" fill="#e8f4ff" stroke="#0b2b4b" stroke-width="2" />
+              <rect x="90" y="10" width="50" height="50" fill="#e8f4ff" stroke="#0b2b4b" stroke-width="2" />
+              <rect x="90" y="110" width="50" height="50" fill="#e8f4ff" stroke="#0b2b4b" stroke-width="2" />
+              <rect x="90" y="160" width="50" height="50" fill="#ffb072" stroke="#0b2b4b" stroke-width="2" />
+            </svg>
+            <svg width="260" height="220" viewBox="0 0 260 220" data-net="balok" style="display: none;">
+              <rect x="80" y="70" width="70" height="40" fill="#cfe9ff" stroke="#0b2b4b" stroke-width="2" />
+              <rect x="150" y="70" width="70" height="40" fill="#e8f4ff" stroke="#0b2b4b" stroke-width="2" />
+              <rect x="10" y="70" width="70" height="40" fill="#e8f4ff" stroke="#0b2b4b" stroke-width="2" />
+              <rect x="80" y="30" width="70" height="40" fill="#e8f4ff" stroke="#0b2b4b" stroke-width="2" />
+              <rect x="80" y="110" width="70" height="40" fill="#e8f4ff" stroke="#0b2b4b" stroke-width="2" />
+              <rect x="80" y="150" width="70" height="40" fill="#ffb072" stroke="#0b2b4b" stroke-width="2" />
+            </svg>
+            <svg width="260" height="220" viewBox="0 0 260 220" data-net="limas" style="display: none;">
+              <rect x="90" y="90" width="80" height="80" fill="#cfe9ff" stroke="#0b2b4b" stroke-width="2" />
+              <polygon points="90,90 130,30 170,90" fill="#e8f4ff" stroke="#0b2b4b" stroke-width="2" />
+              <polygon points="90,90 30,130 90,170" fill="#e8f4ff" stroke="#0b2b4b" stroke-width="2" />
+              <polygon points="170,90 230,130 170,170" fill="#e8f4ff" stroke="#0b2b4b" stroke-width="2" />
+              <polygon points="90,170 130,230 170,170" fill="#ffb072" stroke="#0b2b4b" stroke-width="2" />
+            </svg>
+            <svg width="260" height="220" viewBox="0 0 260 220" data-net="tabung" style="display: none;">
+              <rect x="60" y="70" width="140" height="70" fill="#cfe9ff" stroke="#0b2b4b" stroke-width="2" />
+              <circle cx="80" cy="50" r="25" fill="#e8f4ff" stroke="#0b2b4b" stroke-width="2" />
+              <circle cx="180" cy="50" r="25" fill="#ffb072" stroke="#0b2b4b" stroke-width="2" />
+            </svg>
+            <svg width="260" height="220" viewBox="0 0 260 220" data-net="prisma" style="display: none;">
+              <rect x="70" y="70" width="120" height="50" fill="#cfe9ff" stroke="#0b2b4b" stroke-width="2" />
+              <polygon points="70,70 20,95 70,120" fill="#e8f4ff" stroke="#0b2b4b" stroke-width="2" />
+              <polygon points="190,70 240,95 190,120" fill="#ffb072" stroke="#0b2b4b" stroke-width="2" />
+              <rect x="70" y="120" width="120" height="50" fill="#e8f4ff" stroke="#0b2b4b" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="viewer-controls">
+            <select id="shape-select">
+              <option value="kubus">Kubus</option>
+              <option value="balok">Balok</option>
+              <option value="limas">Limas</option>
+              <option value="tabung">Tabung</option>
+              <option value="prisma">Prisma Segitiga</option>
+            </select>
+            <button class="btn btn-primary" id="toggle-unfold">Unfold Jaring</button>
+            <button class="btn btn-secondary" id="reset-view">Reset View</button>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--muted);">
+            Putar model 3D dengan drag mouse atau gesture. Klik Unfold untuk melihat jaring-jaring.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">Logisfera © 2026 - AR Viewer Bangun Ruang.</div>
+    </footer>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/ar.js"></script>
+    <script type="module" src="js/viewer.js"></script>
+  </body>
+</html>

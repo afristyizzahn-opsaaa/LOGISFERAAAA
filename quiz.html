@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz - Logisfera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="index.html">
+          <span class="brand-badge"></span>
+          <span>Logisfera</span>
+        </a>
+        <nav class="nav-links" data-nav>
+          <a href="index.html">Beranda</a>
+          <a href="learning-path.html">Learning Path</a>
+          <a href="ar-viewer.html">AR Viewer</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="calculator.html">Calculator</a>
+          <a href="login.html">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container section">
+      <div class="section-title">
+        <h2>Quiz Interaktif</h2>
+        <a class="btn btn-secondary" href="calculator.html">Coba Kalkulator</a>
+      </div>
+
+      <div class="quiz-card" id="quiz-container">
+        <h3>Tes pemahamanmu</h3>
+        <p>Pilih jawaban yang benar, lalu lihat skormu.</p>
+        <div id="quiz-questions"></div>
+        <button class="btn btn-primary" id="submit-quiz">Kirim Jawaban</button>
+        <div class="calc-result" id="quiz-result" style="display: none;"></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">Logisfera © 2026 - Quiz Interaktif.</div>
+    </footer>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/quiz.js"></script>
+  </body>
+</html>

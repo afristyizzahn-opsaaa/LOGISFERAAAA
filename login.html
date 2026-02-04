@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Logisfera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="index.html">
+          <span class="brand-badge"></span>
+          <span>Logisfera</span>
+        </a>
+        <nav class="nav-links" data-nav>
+          <a href="index.html">Beranda</a>
+          <a href="learning-path.html">Learning Path</a>
+          <a href="ar-viewer.html">AR Viewer</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="calculator.html">Calculator</a>
+          <a href="login.html">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="login-wrapper">
+      <div class="login-card">
+        <h2>Masuk ke Akunmu</h2>
+        <p style="color: var(--muted);">
+          Simpan progres belajar dan akses quiz favorit.
+        </p>
+        <form class="calc-form" id="login-form">
+          <label>
+            Email
+            <input type="email" id="email" placeholder="nama@email.com" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="password" placeholder="••••••••" required />
+          </label>
+          <button class="btn btn-primary" type="submit">Login</button>
+          <button class="btn btn-secondary" type="button">Buat Akun Baru</button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">Logisfera © 2026 - Login Pengguna.</div>
+    </footer>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/login.js"></script>
+  </body>
+</html>

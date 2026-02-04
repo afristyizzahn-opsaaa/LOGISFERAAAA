@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Path - Logisfera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="index.html">
+          <span class="brand-badge"></span>
+          <span>Logisfera</span>
+        </a>
+        <nav class="nav-links" data-nav>
+          <a href="index.html">Beranda</a>
+          <a href="learning-path.html">Learning Path</a>
+          <a href="ar-viewer.html">AR Viewer</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="calculator.html">Calculator</a>
+          <a href="login.html">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container section">
+      <div class="section-title">
+        <h2>Learning Path Bangun Ruang</h2>
+        <div class="button-row">
+          <a class="btn btn-secondary" href="quiz.html">Mulai Quiz</a>
+          <button class="btn btn-outline" id="reset-progress" type="button">Reset Progress</button>
+        </div>
+      </div>
+
+      <div class="learning-path">
+        <div class="path-item" data-progress="selesai">
+          <div class="badge">Level 1</div>
+          <div class="badge" data-progress-badge>✓ Selesai</div>
+          <h3>Kubus</h3>
+          <p>Bangun ruang dengan 6 sisi berbentuk persegi yang sama besar.</p>
+          <ul>
+            <li>Rumus volume: V = s³</li>
+            <li>Rumus luas permukaan: L = 6s²</li>
+            <li>Contoh: dadu, rubik</li>
+          </ul>
+          <a class="btn btn-primary" href="ar-viewer.html#kubus">Lihat 3D</a>
+        </div>
+
+        <div class="path-item" data-progress="aktif">
+          <div class="badge">Level 2</div>
+          <div class="badge" data-progress-badge>● Aktif</div>
+          <h3>Balok</h3>
+          <p>Bangun ruang dengan 3 pasang sisi persegi panjang.</p>
+          <ul>
+            <li>Rumus volume: V = p × l × t</li>
+            <li>Rumus luas permukaan: L = 2(pl + pt + lt)</li>
+            <li>Contoh: kotak hadiah, buku</li>
+          </ul>
+          <a class="btn btn-primary" href="ar-viewer.html#balok">Lihat 3D</a>
+        </div>
+
+        <div class="path-item" data-progress="terkunci">
+          <div class="badge">Level 3</div>
+          <div class="badge" data-progress-badge>🔒 Terkunci</div>
+          <h3>Limas Segiempat</h3>
+          <p>Alas berbentuk persegi, sisi tegak segitiga.</p>
+          <ul>
+            <li>Rumus volume: V = 1/3 × L alas × t</li>
+            <li>Luas permukaan = L alas + jumlah luas sisi tegak</li>
+            <li>Contoh: atap rumah, tenda</li>
+          </ul>
+          <a class="btn btn-primary" href="ar-viewer.html#limas">Lihat 3D</a>
+        </div>
+
+        <div class="path-item" data-progress="terkunci">
+          <div class="badge">Level 4</div>
+          <div class="badge" data-progress-badge>🔒 Terkunci</div>
+          <h3>Tabung</h3>
+          <p>Bangun ruang dengan 2 alas lingkaran dan 1 selimut.</p>
+          <ul>
+            <li>Rumus volume: V = πr²t</li>
+            <li>Luas permukaan: L = 2πr(r + t)</li>
+            <li>Contoh: gelas, kaleng</li>
+          </ul>
+          <a class="btn btn-primary" href="ar-viewer.html#tabung">Lihat 3D</a>
+        </div>
+
+        <div class="path-item" data-progress="terkunci">
+          <div class="badge">Level 5</div>
+          <div class="badge" data-progress-badge>🔒 Terkunci</div>
+          <h3>Prisma Segitiga</h3>
+          <p>Alas segitiga, sisi tegak berbentuk persegi panjang.</p>
+          <ul>
+            <li>Rumus volume: V = L alas × tinggi prisma</li>
+            <li>Luas permukaan = 2 × L alas + keliling alas × tinggi</li>
+            <li>Contoh: tenda, atap prisma</li>
+          </ul>
+          <a class="btn btn-primary" href="ar-viewer.html#prisma">Lihat 3D</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">Logisfera © 2026 - Learning Path Bangun Ruang.</div>
+    </footer>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/learning-path.js"></script>
+  </body>
+</html>

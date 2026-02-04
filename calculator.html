@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator - Logisfera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="index.html">
+          <span class="brand-badge"></span>
+          <span>Logisfera</span>
+        </a>
+        <nav class="nav-links" data-nav>
+          <a href="index.html">Beranda</a>
+          <a href="learning-path.html">Learning Path</a>
+          <a href="ar-viewer.html">AR Viewer</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="calculator.html">Calculator</a>
+          <a href="login.html">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container section">
+      <div class="section-title">
+        <h2>Kalkulator Bangun Ruang</h2>
+        <a class="btn btn-secondary" href="quiz.html">Latihan Quiz</a>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>Hitung Volume & Luas</h3>
+          <form class="calc-form" id="calc-form">
+            <label>
+              Pilih Bangun Ruang
+              <select id="shape">
+                <option value="kubus">Kubus</option>
+                <option value="balok">Balok</option>
+                <option value="limas">Limas Segiempat</option>
+                <option value="tabung">Tabung</option>
+                <option value="prisma">Prisma Segitiga</option>
+              </select>
+            </label>
+            <div id="inputs"></div>
+            <button class="btn btn-primary" type="submit">Hitung</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Hasil</h3>
+          <div class="calc-result" id="calc-result">Masukkan nilai untuk melihat hasil.</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">Logisfera © 2026 - Kalkulator Bangun Ruang.</div>
+    </footer>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/calculator.js"></script>
+  </body>
+</html>
