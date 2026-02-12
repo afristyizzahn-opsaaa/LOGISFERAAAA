@@ -3,16 +3,234 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Logisfera - Belajar Bangun Ruang</title>
+    <title>Logisfera | Beranda</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <style>
+      :root {
+        --home-navy: #0b1f36;
+        --home-navy-2: #13345a;
+        --home-soft: #f4f8ff;
+        --home-white: #ffffff;
+        --home-ink: #10263f;
+        --home-muted: #5d7288;
+        --home-orange: #ff8a3d;
+        --home-orange-2: #ff6f1f;
+        --home-shadow: 0 20px 48px rgba(9, 32, 58, 0.14);
+      }
+
+      body.home-page {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        color: var(--home-ink);
+        background: linear-gradient(180deg, #eef5ff 0%, #f9fbff 55%, #ffffff 100%);
+      }
+
+      body.home-page .topbar {
+        background: rgba(255, 255, 255, 0.92);
+      }
+
+      .home-hero {
+        padding: 56px 0 72px;
+        background:
+          radial-gradient(circle at 80% 20%, rgba(51, 123, 255, 0.2), transparent 40%),
+          linear-gradient(135deg, var(--home-navy) 0%, var(--home-navy-2) 52%, #0b1f36 100%);
+      }
+
+      .home-hero-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 36px;
+        align-items: center;
+      }
+
+      .home-hero-copy {
+        color: #e9f2ff;
+      }
+
+      .home-hero-copy h1 {
+        margin: 0 0 14px;
+        font-size: clamp(2rem, 3.3vw, 3.1rem);
+        line-height: 1.2;
+        letter-spacing: -0.3px;
+      }
+
+      .home-hero-copy p {
+        margin: 0;
+        line-height: 1.7;
+        color: rgba(233, 242, 255, 0.88);
+        max-width: 620px;
+      }
+
+      .home-hero-actions {
+        margin-top: 24px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .home-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        padding: 12px 22px;
+        font-weight: 600;
+        transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      }
+
+      .home-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .home-btn-primary {
+        background: linear-gradient(135deg, var(--home-orange), var(--home-orange-2));
+        color: #fff;
+        box-shadow: 0 14px 30px rgba(255, 122, 42, 0.36);
+      }
+
+      .home-btn-secondary {
+        border: 1px solid rgba(233, 242, 255, 0.5);
+        color: #e9f2ff;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .home-progress {
+        margin-top: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.12);
+        color: #e9f2ff;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 0.9rem;
+      }
+
+      .home-preview {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 16px 40px rgba(3, 15, 30, 0.28);
+        padding: 14px;
+      }
+
+      .home-preview-stage {
+        min-height: 320px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: radial-gradient(circle at 30% 18%, #284f7f 0%, #0f2743 58%, #0a1d33 100%);
+      }
+
+      #cube-preview {
+        width: 100%;
+        height: 100%;
+        min-height: 320px;
+      }
+
+      #cube-preview canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .home-preview-note {
+        margin: 10px 2px 2px;
+        text-align: center;
+        color: rgba(233, 242, 255, 0.86);
+        font-size: 0.9rem;
+      }
+
+      .home-section {
+        padding: 64px 0;
+      }
+
+      .home-section h2 {
+        margin: 0 0 10px;
+        font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+        color: var(--home-navy);
+      }
+
+      .home-section-intro {
+        margin: 0 0 26px;
+        color: var(--home-muted);
+      }
+
+      .home-actions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+
+      .home-action-card {
+        background: var(--home-white);
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: var(--home-shadow);
+        border: 1px solid #e6eefb;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .home-action-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 24px 46px rgba(9, 32, 58, 0.18);
+      }
+
+      .home-action-card h3 {
+        margin: 4px 0 10px;
+        color: var(--home-navy);
+      }
+
+      .home-action-card p {
+        margin: 0 0 16px;
+        color: var(--home-muted);
+        line-height: 1.6;
+      }
+
+      .home-benefits {
+        background: var(--home-soft);
+        border-top: 1px solid #e3edfb;
+        border-bottom: 1px solid #e3edfb;
+      }
+
+      .home-benefits-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        padding: 0;
+        margin: 20px 0 0;
+        list-style: none;
+      }
+
+      .home-benefits-list li {
+        background: #fff;
+        border: 1px solid #e4eefc;
+        border-radius: 14px;
+        padding: 16px;
+        color: var(--home-ink);
+        box-shadow: 0 10px 22px rgba(9, 32, 58, 0.08);
+      }
+
+      .home-footer {
+        padding: 28px 0 36px;
+        text-align: center;
+        color: #5e7389;
+      }
+
+      @media (max-width: 720px) {
+        .home-hero {
+          padding-top: 42px;
+        }
+      }
+    </style>
   </head>
-  <body>
+  <body class="home-page">
     <header class="topbar">
       <div class="container nav">
         <a class="brand" href="index.html">
@@ -20,84 +238,154 @@
           <span>Logisfera</span>
         </a>
         <nav class="nav-links" data-nav>
-          <a href="index.html">Beranda</a>
+          <a class="active" href="index.html">Beranda</a>
           <a href="learning-path.html">Learning Path</a>
-          <a href="ar-viewer.html">AR Viewer</a>
+          <a href="geometry-viewer.html">3D Viewer</a>
           <a href="quiz.html">Quiz</a>
           <a href="calculator.html">Calculator</a>
-          <a href="login.html">Login</a>
+          <a href="ar-viewer.html">AR Viewer</a>
         </nav>
       </div>
     </header>
 
     <main>
-      <section class="hero container">
-        <div>
-          <h1>Eksplorasi Bangun Ruang dengan AR, 3D Viewer, dan Quiz Interaktif.</h1>
-          <p>
-            Belajar kubus, balok, limas, tabung, dan prisma dengan teori ringkas,
-            visual 3D yang bisa diputar 360°, serta jaring-jaring yang bisa di-unfold.
-          </p>
-          <div class="button-row">
-            <a class="btn btn-primary" href="learning-path.html">Mulai Learning Path</a>
-            <a class="btn btn-secondary" href="ar-viewer.html">Buka AR Viewer</a>
-            <a class="btn btn-outline" href="calculator.html">Coba Kalkulator</a>
+      <section class="home-hero">
+        <div class="container home-hero-grid">
+          <div class="home-hero-copy">
+            <h1>Pernah melihat bangun ruang dari dekat?</h1>
+            <p>
+              Putar, pahami, dan kuasai bangun ruang dengan visual 3D, learning path terarah,
+              dan quiz interaktif.
+            </p>
+            <div class="home-hero-actions">
+              <a class="home-btn home-btn-primary" href="learning-path.html">Mulai Belajar</a>
+              <a class="home-btn home-btn-secondary" href="geometry-viewer.html">Eksplor 3D</a>
+            </div>
+            <div class="home-progress" data-progress-text>Progress: Belum memulai</div>
           </div>
-        </div>
-        <div class="hero-card">
-          <div class="badge">Fitur Unggulan</div>
-          <h3>Belajar dengan cara menyenangkan</h3>
-          <p>
-            Gabungan teori singkat, tantangan quiz, dan pengalaman AR membuat konsep
-            volume serta luas permukaan lebih cepat dikuasai.
-          </p>
-          <div class="card-grid">
-            <div class="card">
-              <h3>AR & 3D</h3>
-              <p>Putar bangun ruang dengan kontrol rotasi XY.</p>
+
+          <div class="home-preview" aria-label="Preview kubus 3D">
+            <div class="home-preview-stage">
+              <div id="cube-preview"></div>
             </div>
-            <div class="card">
-              <h3>Jaring-Jaring</h3>
-              <p>Unfold bentuk 3D menjadi jaring-jaring datar.</p>
-            </div>
+            <p class="home-preview-note">Mulai dari bentuk dasar - kubus</p>
           </div>
         </div>
       </section>
 
-      <section class="section container">
-        <div class="section-title">
-          <h2>Ringkasan Materi</h2>
-          <a class="btn btn-secondary" href="learning-path.html">Lihat Semua</a>
+      <section class="home-section">
+        <div class="container">
+          <h2>Quick Actions</h2>
+          <p class="home-section-intro">Pilih jalur tercepat untuk mulai belajar sesuai kebutuhanmu.</p>
+
+          <div class="home-actions-grid">
+            <article class="home-action-card">
+              <h3>📘 Learning Path</h3>
+              <p>Belajar bertahap dari konsep dasar hingga bangun ruang yang lebih kompleks.</p>
+              <a class="home-btn home-btn-primary" href="learning-path.html">Buka Learning Path</a>
+            </article>
+
+            <article class="home-action-card">
+              <h3>🧊 3D Viewer</h3>
+              <p>Putar dan amati bangun ruang untuk memahami bentuk dan relasi sisinya.</p>
+              <a class="home-btn home-btn-primary" href="geometry-viewer.html">Buka 3D Viewer</a>
+            </article>
+
+            <article class="home-action-card">
+              <h3>🧮 Calculator</h3>
+              <p>Hitung volume dan luas permukaan dengan cepat menggunakan rumus yang tepat.</p>
+              <a class="home-btn home-btn-primary" href="calculator.html">Buka Calculator</a>
+            </article>
+          </div>
         </div>
-        <div class="card-grid">
-          <div class="card">
-            <div class="badge">Kubus</div>
-            <p>6 sisi sama luas, 12 rusuk sama panjang.</p>
-          </div>
-          <div class="card">
-            <div class="badge">Balok</div>
-            <p>Memiliki panjang, lebar, tinggi yang bisa berbeda.</p>
-          </div>
-          <div class="card">
-            <div class="badge">Limas</div>
-            <p>Alas segi-n dan sisi tegak berbentuk segitiga.</p>
-          </div>
-          <div class="card">
-            <div class="badge">Tabung</div>
-            <p>2 alas lingkaran dan 1 selimut berbentuk persegi panjang.</p>
-          </div>
-          <div class="card">
-            <div class="badge">Prisma</div>
-            <p>2 alas kongruen, sisi tegak persegi panjang.</p>
-          </div>
+      </section>
+
+      <section class="home-section home-benefits">
+        <div class="container">
+          <h2>Apa yang akan kamu dapatkan</h2>
+          <ul class="home-benefits-list">
+            <li>📊 Visual 3D interaktif</li>
+            <li>🎯 Learning path terstruktur</li>
+            <li>📝 Quiz dan latihan</li>
+          </ul>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="container">Logisfera © 2026 - Belajar bangun ruang jadi seru.</div>
+    <footer class="home-footer">
+      <div class="container">Logisfera © 2026 - Belajar bangun ruang jadi lebih nyata.</div>
     </footer>
 
-    <script type="module" src="js/common.js"></script>
+    <script src="js/common.js"></script>
+    <script type="module">
+      import * as THREE from 'https://unpkg.com/three@0.158.0/build/three.module.js';
+
+      const progressText = document.querySelector('[data-progress-text]');
+      if (progressText) {
+        let status = 'Progress: Belum memulai';
+        try {
+          if (localStorage.getItem('level1')) {
+            status = 'Progress: Level 1 selesai';
+          }
+        } catch (error) {
+          status = 'Progress: Belum memulai';
+        }
+        progressText.textContent = status;
+      }
+
+      const container = document.getElementById('cube-preview');
+      if (container) {
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+        camera.position.set(2.3, 1.8, 2.8);
+        camera.lookAt(0, 0, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setClearColor(0x000000, 0);
+        container.appendChild(renderer.domElement);
+
+        const cube = new THREE.Mesh(
+          new THREE.BoxGeometry(1, 1, 1),
+          [
+            new THREE.MeshStandardMaterial({ color: 0x5ea3ff }),
+            new THREE.MeshStandardMaterial({ color: 0x3a7dd7 }),
+            new THREE.MeshStandardMaterial({ color: 0x89bbff }),
+            new THREE.MeshStandardMaterial({ color: 0x2a5f9d }),
+            new THREE.MeshStandardMaterial({ color: 0xff9a4d }),
+            new THREE.MeshStandardMaterial({ color: 0x4b90ea }),
+          ]
+        );
+        scene.add(cube);
+
+        const ambient = new THREE.AmbientLight(0xffffff, 0.78);
+        const key = new THREE.DirectionalLight(0xffffff, 0.82);
+        key.position.set(3, 4, 3);
+        scene.add(ambient, key);
+
+        const handleResize = () => {
+          const width = container.clientWidth || 1;
+          const height = container.clientHeight || 1;
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+          renderer.setSize(width, height, false);
+        };
+
+        handleResize();
+        window.addEventListener('resize', handleResize);
+
+        const clock = new THREE.Clock();
+        const animate = () => {
+          const t = clock.getElapsedTime();
+          cube.rotation.x = t * 0.16;
+          cube.rotation.y = t * 0.2;
+          renderer.render(scene, camera);
+          requestAnimationFrame(animate);
+        };
+
+        animate();
+      }
+    </script>
   </body>
 </html>
